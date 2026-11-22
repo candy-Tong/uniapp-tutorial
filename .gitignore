@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+unpackage/
+*.apk
+*.aab
+*.ipa
+*.wgt
+
+# Local environment and signing files
+.env
+.env.*
+!.env.example
+*.local
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+*.mobileprovision
+project.private.config.json
+
+# Editor directories and files
+.hbuilderx/
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
