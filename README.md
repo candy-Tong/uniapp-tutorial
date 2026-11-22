@@ -1,6 +1,6 @@
 # uni-app 学习 Demo（Vue 3 + Vite）
 
-一个可以直接跑起来、边改边学的 uni-app 小项目：**7 个页面**，覆盖列表渲染、表单、本地存储、网络请求、路由传参、自定义组件、条件编译这些最常用的能力；同一套代码可以编译成 **H5** 和 **微信小程序**（本仓库两种产物都已实际构建通过）。
+一个可以直接跑起来、边改边学的 uni-app 小项目。**8 个页面**覆盖列表渲染、表单、本地存储、网络请求、路由传参、组件、条件编译和页面生命周期。支持编译为 **H5**、**微信小程序**和 **App 运行资源**。
 
 ![首页](docs/images/01-home.jpg)
 
@@ -15,6 +15,7 @@
 | 路由传参 | `pages/detail/detail` | URL 传参、`onLoad(options)`、`navigateBack`、页面栈 | [03 页面与路由](docs/03-页面与路由.md) |
 | 我的 | `pages/mine/mine`（tabBar） | `getSystemInfoSync`、条件编译、本地存储管理 | [06 组件与条件编译](docs/06-组件与条件编译.md) |
 | 热更新 | `pages/update/update` | wgt 版本检查、下载、安装、重启 | [10 热更新](docs/10-热更新.md) |
+| 倒计时与生命周期 | `pages/countdown/countdown` | 倒计时、暂停和恢复、`onShow` / `onHide` / `onUnload` | [11 Trellis 实战](docs/11-Trellis实战.md) |
 
 ## 快速开始
 
@@ -83,10 +84,14 @@ flowchart LR
   Home -->|switchTab| Mine["我的<br/>pages/mine/mine"]
   Home -->|navigateTo| Request["网络请求<br/>pages/request/request"]
   Home -->|navigateTo| UI["常用组件<br/>pages/ui/ui"]
-  Home -->|navigateTo 带参数| Detail["路由传参<br/>pages/detail/detail?id=1024"]
+  Home -->|navigateTo 带参数| Detail["路由传参<br/>pages/detail/detail"]
+  Home -->|navigateTo| Countdown["倒计时<br/>pages/countdown/countdown"]
+  Countdown -->|navigateTo| Detail
+  Countdown -->|navigateBack| Home
+  Detail -->|从倒计时进入后返回| Countdown
   Request -->|navigateBack| Home
   UI -->|navigateBack| Home
-  Detail -->|navigateBack / switchTab| Home
+  Detail -->|从首页进入后返回或回首页| Home
 ```
 
 ## 目录结构
@@ -118,12 +123,13 @@ uniapp-tutorial/
         ├── ui/ui.vue
         ├── detail/detail.vue
         ├── update/update.vue  # 检查更新页
+        ├── countdown/countdown.vue
         └── mine/mine.vue
 ```
 
 ## 学习路线（建议按顺序）
 
-1. **先跑起来**：`npm run dev:h5`，把 7 个页面都点一遍，知道每个页面演示什么。
+1. **先跑起来**：`npm run dev:h5`，按页面列表体验各个示例。
 2. [01 快速开始](docs/01-快速开始.md)：环境、安装、两条开发命令的区别。
 3. [02 项目结构](docs/02-项目结构.md)：`pages.json`、`manifest.json`、`App.vue`、`main.js` 各自管什么。
 4. [03 页面与路由](docs/03-页面与路由.md)：5 个跳转 API、传参为什么要 `encodeURIComponent`。
@@ -134,6 +140,7 @@ uniapp-tutorial/
 9. [08 常见问题](docs/08-常见问题.md)：跑不起来时先查这里。
 10. [09 安卓 App 打包](docs/09-安卓App打包.md)：HBuilderX 云打包出 APK、图标、证书与排错。
 11. [10 热更新](docs/10-热更新.md)：wgt 原理、版本接口、HBuilderX 导出、真机验证与生产清单。
+12. [11 Trellis 实战](docs/11-Trellis实战.md) 用倒计时 Demo 练习从建任务、规划和验证到归档。
 
 ## 命令一览
 
@@ -154,11 +161,11 @@ uniapp-tutorial/
 
 ## 本项目已验证
 
-- `npm run dev:h5` 启动成功，7 个页面均可打开、交互正常；
+- `npm run dev:h5` 启动成功。原有页面的验证见各章节，倒计时的验收记录见 [11 Trellis 实战](docs/11-Trellis实战.md)。
 - 待办新增 / 勾选 / 删除 / 筛选，整页刷新后数据仍在（本地存储生效）；
 - 请求页：JSONPlaceholder 返回 200 并渲染 6 条；「模拟 404」显示错误态与重试按钮；
 - `npm run build:h5` 成功（约 412 KB）；
-- `npm run build:mp-weixin` 成功，`app.json` 含 7 个页面与 tabBar 配置，图标已一并输出；
+- `npm run build:mp-weixin` 成功，`app.json` 含页面与 tabBar 配置，图标已一并输出。
 - `manifest.json` 已补全 App（Android）配置与图标；`npm run build:app` 能产出 `dist/build/app` 运行资源；
 - **Android APK 已实际云打包成功**：`unpackage/release/apk/uniapp-tutorial-1.0.0.apk`（14.8 MB，SHA-256 `d384253a…8e7a25`）；已校验签名、包名 `com.demo.uniapptutorial`、版本 `1.0.0 (100)`、内置 `assets/apps/__UNI__1A79A81/www` 资源完整；
 - **已用 adb 装进真机**（Redmi Turbo 3 / Android 14）：首页、待办、我的切换正常，网络请求返回 200，`uniPlatform = app`；真机截图见 [09 章](docs/09-安卓App打包.md#0-本次实际产物)。

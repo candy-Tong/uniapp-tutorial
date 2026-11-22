@@ -46,6 +46,12 @@
       "style": {
         "navigationBarTitleText": "热更新"
       }
+    },
+    {
+      "path": "pages/countdown/countdown",
+      "style": {
+        "navigationBarTitleText": "倒计时与生命周期"
+      }
     }
   ],
   "globalStyle": {

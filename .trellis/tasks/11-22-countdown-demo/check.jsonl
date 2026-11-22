@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "核对页面目录、注册方式及普通页面导航"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "沿用选项式 API、共享布局和 scoped 样式"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "核对页面显示、隐藏与卸载的职责"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "按目标平台验证并同步教学文档"}
