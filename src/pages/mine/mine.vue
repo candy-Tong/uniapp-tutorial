@@ -30,7 +30,7 @@
       </view>
       <view class="stat-divider"></view>
       <view class="stat">
-        <text class="stat-num">7</text>
+        <text class="stat-num">8</text>
         <text class="stat-label">个页面</text>
       </view>
     </view>

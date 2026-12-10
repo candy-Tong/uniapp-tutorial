@@ -15,7 +15,7 @@
       </view>
       <view class="hero-stats">
         <view class="stat">
-          <text class="stat-num">7</text>
+          <text class="stat-num">8</text>
           <text class="stat-label">个页面</text>
         </view>
         <view class="stat-line"></view>
@@ -141,6 +141,12 @@ export default {
           type: 'page',
         },
         {
+          title: '倒计时与生命周期',
+          desc: '计时状态、页面隐藏、返回后校准',
+          path: '/pages/countdown/countdown',
+          type: 'page',
+        },
+        {
           title: '我的 / 系统信息',
           desc: '条件编译、系统信息、清除缓存',
           path: '/pages/mine/mine',
@@ -192,6 +198,7 @@ export default {
         { text: '│  ├─ ui/          组件示例', dim: true },
         { text: '│  ├─ detail/      路由传参', dim: true },
         { text: '│  ├─ update/      热更新（wgt）', dim: true },
+        { text: '│  ├─ countdown/   倒计时与生命周期', dim: true },
         { text: '│  └─ mine/        我的（tabBar）', dim: true },
         { text: '└─ static/         静态资源（图片、图标）', dim: false },
       ],
